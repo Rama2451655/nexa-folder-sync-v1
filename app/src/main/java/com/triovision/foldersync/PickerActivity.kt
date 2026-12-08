@@ -22,7 +22,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.color.MaterialColors
 import com.triovision.foldersync.databinding.ActivityPickerBinding
 import com.triovision.foldersync.databinding.ItemFolderCardBinding
@@ -246,11 +245,9 @@ class PickerActivity : AppCompatActivity() {
     /** Always draw a clearly visible box and tick, in both light and dark mode. */
     private fun tintBox(cb: CheckBox, checked: Boolean) {
         val primary = MaterialColors.getColor(cb, com.google.android.material.R.attr.colorPrimary)
-        val onPrimary = MaterialColors.getColor(cb, com.google.android.material.R.attr.colorOnPrimary)
         val off = getColor(R.color.text_secondary)
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         cb.buttonTintList = ColorStateList(states, intArrayOf(primary, off))
-        if (cb is MaterialCheckBox) cb.checkedIconTintList = ColorStateList.valueOf(onPrimary)
         cb.isChecked = checked
     }
 
